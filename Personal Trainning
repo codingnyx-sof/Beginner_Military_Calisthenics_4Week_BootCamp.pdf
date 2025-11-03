@@ -1,0 +1,127 @@
+from fpdf import FPDF
+
+# Create a PDF document
+pdf = FPDF()
+pdf.set_auto_page_break(auto=True, margin=15)
+pdf.add_page()
+pdf.set_font("Helvetica", size=12)
+
+# Title
+pdf.set_font("Helvetica", style="B", size=16)
+pdf.cell(200, 10, "4-Week Beginner Military Calisthenics Boot Camp", ln=True, align="C")
+pdf.ln(10)
+
+# Subtitle
+pdf.set_font("Helvetica", size=12)
+pdf.multi_cell(0, 8, """Designed for: Beginner (27-year-old woman starting from zero exercise)
+Frequency: 3 days/week • Duration: 25–35 min/session • Equipment: None
+Goal: Build strength, endurance, and consistency like a gentle military PT program.
+""")
+
+# Week 1
+pdf.set_font("Helvetica", style="B", size=14)
+pdf.cell(0, 10, "WEEK 1 — Basic Training (Learn Form & Consistency)", ln=True)
+pdf.set_font("Helvetica", size=12)
+week1 = """
+Mon: 2 circuits of
+- 10 incline push-ups
+- 10 squats
+- 15 standing knee raises
+- 10 glute bridges
+- 20-sec plank (on knees)
+
+Wed: Repeat Monday’s workout (30–45 sec rest between exercises)
+
+Fri: 25-min brisk walk + full-body stretch
+
+Weekend: Rest or gentle yoga
+"""
+pdf.multi_cell(0, 8, week1)
+
+# Week 2
+pdf.set_font("Helvetica", style="B", size=14)
+pdf.cell(0, 10, "WEEK 2 — Building the Foundation", ln=True)
+pdf.set_font("Helvetica", size=12)
+week2 = """
+Mon: 3 circuits of
+- 12 incline push-ups
+- 12 squats
+- 20 standing knee raises
+- 12 glute bridges
+- 25-sec plank
+
+Wed: Same circuit + 30 sec marching/jumping jacks between exercises
+
+Fri: 30-min walk or 20-min light jog
+
+Weekend: Rest/stretch
+"""
+pdf.multi_cell(0, 8, week2)
+
+# Week 3
+pdf.set_font("Helvetica", style="B", size=14)
+pdf.cell(0, 10, "WEEK 3 — Strength & Endurance Phase", ln=True)
+pdf.set_font("Helvetica", size=12)
+week3 = """
+Mon: 3 circuits of
+- 10 push-ups (knees or regular)
+- 15 squats
+- 10 alternating lunges
+- 15 sit-ups or crunches
+- 30-sec plank
+
+Wed: 3 circuits of
+- 15 glute bridges
+- 10 shoulder taps
+- 20 standing knee raises
+- 10 squats
+- 30-sec mountain climbers (slow)
+
+Fri: 30-min brisk walk/jog + stretch
+
+Weekend: Rest
+"""
+pdf.multi_cell(0, 8, week3)
+
+# Week 4
+pdf.set_font("Helvetica", style="B", size=14)
+pdf.cell(0, 10, "WEEK 4 — Graduation Week (Challenge Yourself)", ln=True)
+pdf.set_font("Helvetica", size=12)
+week4 = """
+Mon: 3 circuits of
+- 10–12 regular push-ups
+- 15 squats
+- 10 lunges (each leg)
+- 15 sit-ups
+- 35-sec plank
+
+Wed: “Mini-Boot Camp” Circuit × 3
+- 30 sec jumping jacks
+- 10 push-ups
+- 15 squats
+- 10 lunges
+- 20-sec mountain climbers
+- 30-sec plank
+
+Fri: 30–40 min walk/jog + full-body stretch
+
+Weekend: Rest or light stretching
+"""
+pdf.multi_cell(0, 8, week4)
+
+# Tips
+pdf.set_font("Helvetica", style="B", size=14)
+pdf.cell(0, 10, "Quick Tips", ln=True)
+pdf.set_font("Helvetica", size=12)
+tips = """
+- Stay hydrated and eat well to recover
+- Expect mild soreness, not sharp pain
+- Sleep 7–8 hours per night
+- Track reps and progress
+- Play upbeat or military-style music for motivation
+"""
+pdf.multi_cell(0, 8, tips)
+
+# Save the PDF
+pdf.output("Beginner_Military_Calisthenics_4Week_BootCamp.pdf")
+print("✅ PDF created: Beginner_Military_Calisthenics_4Week_BootCamp.pdf")
